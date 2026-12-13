@@ -140,6 +140,12 @@ class MainActivity : Activity() {
         root.addView(column,FrameLayout.LayoutParams(-1,-1))
         setContentView(root)
         refreshSelectionSummary()
+        if (intent.getBooleanExtra("open_dongpc_fullscreen", false)) setFullscreen(true)
+    }
+
+    override fun onNewIntent(intent: Intent?) {
+        super.onNewIntent(intent)
+        if (intent?.getBooleanExtra("open_dongpc_fullscreen", false) == true) setFullscreen(true)
     }
 
     private fun setFullscreen(value:Boolean) {
