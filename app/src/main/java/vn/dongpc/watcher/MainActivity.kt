@@ -103,18 +103,18 @@ class MainActivity : Activity() {
         }
         val autoLabel = LinearLayout(this).apply { orientation=LinearLayout.VERTICAL }
         autoLabel.addView(TextView(this).apply {
-            text="Tự động thuê máy"; textSize=14f; setTextColor(ink); typeface=Typeface.DEFAULT_BOLD
+            text="Tự động mở bước thuê"; textSize=14f; setTextColor(ink); typeface=Typeface.DEFAULT_BOLD
         })
         autoLabel.addView(TextView(this).apply {
-            text="Mặc định tắt · Chỉ bật khi bạn chủ động cho phép"
+            text="Mặc định tắt · Có máy sẽ mở DongPC để bạn xác nhận thuê"
             textSize=10f; setTextColor(muted)
         })
         autoRow.addView(autoLabel,LinearLayout.LayoutParams(0,-2,1f))
         autoRentSwitch = Switch(this).apply {
-            isChecked = prefs.getBoolean("auto_rent_enabled",false)
+            isChecked = prefs.getBoolean("auto_open_rent_enabled",false)
             setOnCheckedChangeListener { _, checked ->
-                prefs.edit().putBoolean("auto_rent_enabled",checked).apply()
-                Toast.makeText(this@MainActivity, if(checked) "Đã bật tự động nhấn Thuê ngay cho máy đã chọn." else "Đã tắt tự động thuê.",Toast.LENGTH_LONG).show()
+                prefs.edit().putBoolean("auto_open_rent_enabled",checked).apply()
+                Toast.makeText(this@MainActivity, if(checked) "Đã bật mở nhanh DongPC khi có máy. Bạn vẫn xác nhận thuê." else "Đã tắt mở nhanh.",Toast.LENGTH_LONG).show()
             }
         }
         autoRow.addView(autoRentSwitch)
