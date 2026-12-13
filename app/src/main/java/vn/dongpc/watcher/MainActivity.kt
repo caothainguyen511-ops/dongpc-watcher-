@@ -11,6 +11,7 @@ import android.widget.Button
 import android.widget.CheckBox
 import android.widget.LinearLayout
 import android.widget.TextView
+import android.widget.ScrollView
 import android.widget.Toast
 
 class MainActivity : Activity() {
@@ -82,7 +83,8 @@ class MainActivity : Activity() {
             text = "Đăng nhập trong cửa sổ DongPC trước khi bật theo dõi. Theo dõi nền dùng pin; hãy cho phép thông báo và đặt pin ứng dụng thành Không hạn chế để tăng độ ổn định."
             textSize = 12f; setTextColor(0xFF68717B.toInt()); setPadding(0, 18, 0, 0)
         })
-        setContentView(root)
+        val scroll = ScrollView(this).apply { addView(root) }
+        setContentView(scroll)
     }
     private fun saveSelection() {
         prefs.edit().apply { checks.forEachIndexed { index, cb -> putBoolean("machine_$index", cb.isChecked) } }.apply()
