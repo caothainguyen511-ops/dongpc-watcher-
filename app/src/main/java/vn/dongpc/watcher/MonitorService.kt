@@ -127,12 +127,12 @@ class MonitorService : Service() {
             "Cấu hình 3 · RTX 2060/2060 SUPER · RAM 16GB",
             "Cấu hình 4 · RX 5700XT · RAM 32GB"
         )
-        val open = PendingIntent.getActivity(this, 100 + id, Intent(this, MainActivity::class.java), PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE)
+        val openIntent = Intent(this, MainActivity::class.java).apply {\n            if (prefs.getBoolean("auto_open_rent_enabled", false)) putExtra("open_dongpc_fullscreen", true)\n        }\n        val open = PendingIntent.getActivity(this, 100 + id, openIntent, PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE)
         val builder = if (Build.VERSION.SDK_INT >= 26) Notification.Builder(this, CHANNEL_ID) else Notification.Builder(this)
         builder.setSmallIcon(android.R.drawable.ic_dialog_info)
             .setContentTitle("DongPC: Có máy trống!")
             .setContentText(names[id] + " · Mở DongPC để thuê")
-            .setStyle(Notification.BigTextStyle().bigText(names[id] + " hiện có nút Thuê ngay. App không tự thuê máy."))
+            .setStyle(Notification.BigTextStyle().bigText(names[id] + " hiện có máy. Nhấn để mở trang DongPC; việc thuê và thanh toán vẫn do bạn xác nhận."))
             .setContentIntent(open).setAutoCancel(true).setPriority(Notification.PRIORITY_HIGH)
         (getSystemService(NOTIFICATION_SERVICE) as NotificationManager).notify(100 + id, builder.build())
     }
