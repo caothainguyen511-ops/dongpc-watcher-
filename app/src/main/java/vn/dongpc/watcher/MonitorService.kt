@@ -11,6 +11,7 @@ import android.os.Handler
 import android.os.IBinder
 import android.os.Looper
 import android.os.PowerManager
+import android.view.ContextThemeWrapper
 import android.webkit.CookieManager
 import android.webkit.WebView
 import android.webkit.WebViewClient
@@ -47,7 +48,7 @@ class MonitorService : Service() {
     }
     private fun createMonitorWebView() {
         if (webView != null) return
-        val wv = WebView(applicationContext)
+        val wv = WebView(ContextThemeWrapper(this, android.R.style.Theme_Material_Light))
         webView = wv
         wv.settings.javaScriptEnabled = true
         wv.settings.domStorageEnabled = true
