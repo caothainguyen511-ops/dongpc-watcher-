@@ -11,8 +11,6 @@ import android.graphics.drawable.GradientDrawable
 import android.os.Build
 import android.os.Bundle
 import android.view.Gravity
-import android.view.View
-import android.view.ViewGroup
 import android.webkit.CookieManager
 import android.webkit.WebChromeClient
 import android.webkit.WebView
@@ -34,7 +32,7 @@ class MainActivity : Activity() {
     private lateinit var selectionSummary: TextView
     private lateinit var monitorStatus: TextView
 
-    private val background = Color.rgb(245, 247, 250)
+    private val pageBackground = Color.rgb(245, 247, 250)
     private val ink = Color.rgb(25, 32, 42)
     private val muted = Color.rgb(105, 116, 130)
     private val accent = Color.rgb(38, 93, 170)
@@ -48,9 +46,8 @@ class MainActivity : Activity() {
     private fun buildUi() {
         val root = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
-            setBackgroundColor(background)
+            setBackgroundColor(pageBackground)
         }
-
         val header = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
             setPadding(dp(18), dp(15), dp(18), dp(12))
@@ -70,18 +67,17 @@ class MainActivity : Activity() {
         titleRow.addView(makeSmallButton("↻") { webView.reload() })
         header.addView(titleRow)
 
-        val subtitle = TextView(this).apply {
+        header.addView(TextView(this).apply {
             text = "Theo dõi máy trống · Thuê trực tiếp trên DongPC"
             textSize = 12f
             setTextColor(muted)
             setPadding(0, dp(3), 0, dp(12))
-        }
-        header.addView(subtitle)
+        })
 
         val statusCard = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
             setPadding(dp(13), dp(10), dp(13), dp(10))
-            background = rounded(Color.rgb(239, 244, 251), 13)
+            setBackground(rounded(Color.rgb(239, 244, 251), 13))
         }
         monitorStatus = TextView(this).apply {
             text = "●  Chưa bật theo dõi"
@@ -110,19 +106,17 @@ class MainActivity : Activity() {
         controls.addView(makeSmallButton("■") { stopMonitoring() },
             LinearLayout.LayoutParams(dp(44), dp(42)))
         header.addView(controls)
-
         root.addView(header, LinearLayout.LayoutParams(-1, -2))
 
-        val webLabel = TextView(this).apply {
+        root.addView(TextView(this).apply {
             text = "DONGPC  /  TRANG THUÊ MÁY"
             textSize = 10f
             letterSpacing = 0.08f
             typeface = Typeface.DEFAULT_BOLD
             setTextColor(muted)
             setPadding(dp(18), dp(9), dp(18), dp(7))
-            setBackgroundColor(background)
-        }
-        root.addView(webLabel)
+            setBackgroundColor(pageBackground)
+        })
 
         webView = WebView(this).apply {
             setBackgroundColor(Color.WHITE)
@@ -137,7 +131,6 @@ class MainActivity : Activity() {
             loadUrl(MonitorService.PAGE_URL)
         }
         root.addView(webView, LinearLayout.LayoutParams(-1, 0, 1f))
-
         setContentView(root)
         refreshSelectionSummary()
     }
@@ -194,7 +187,7 @@ class MainActivity : Activity() {
             isAllCaps = false
             typeface = Typeface.DEFAULT_BOLD
             setTextColor(if (primary) Color.WHITE else ink)
-            background = rounded(if (primary) accent else Color.rgb(235, 239, 245), 11)
+            setBackground(rounded(if (primary) accent else Color.rgb(235, 239, 245), 11))
             setPadding(dp(7), 0, dp(7), 0)
             setOnClickListener { action() }
         }
@@ -205,7 +198,7 @@ class MainActivity : Activity() {
             textSize = 18f
             gravity = Gravity.CENTER
             setTextColor(ink)
-            background = rounded(Color.rgb(235, 239, 245), 11)
+            setBackground(rounded(Color.rgb(235, 239, 245), 11))
             setOnClickListener { action() }
         }
 
